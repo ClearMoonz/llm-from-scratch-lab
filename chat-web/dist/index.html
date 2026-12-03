@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="与你的 CS336 本地模型一起写故事。">
+  <title>CS336 Studio · 本地模型</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-scrim" class="sidebar-scrim" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="会话列表">
+      <a class="brand" href="/" aria-label="CS336 Studio 首页"><img src="/logo.svg" alt="" width="34" height="34"><span>CS336 <strong>Studio</strong></span></a>
+      <button class="new-chat" id="new-chat"><span data-icon="plus"></span>新建对话<span class="shortcut">⌘ K</span></button>
+      <label class="search-box"><span data-icon="search"></span><input id="search" type="search" placeholder="搜索会话" aria-label="搜索会话" autocomplete="off"><span class="shortcut">⌕</span></label>
+      <div class="history-label">最近会话</div>
+      <nav id="conversations" class="conversations" aria-label="已保存的会话"></nav>
+      <div id="history-empty" class="history-empty"><span data-icon="message"></span><p>还没有会话</p><span>从一个简单的想法开始。</span></div>
+      <div class="sidebar-bottom">
+        <div class="local-card"><div class="device-icon" data-icon="computer"></div><div><strong>在你的电脑上运行</strong><span id="connection-text">正在连接本地模型…</span></div><span id="status-dot" class="status-dot"></span></div>
+        <div class="sidebar-footer"><span class="avatar">C</span><div><strong>我的工作空间</strong><span>CS336 · Assignment 1</span></div><button class="icon-button" id="theme-button" aria-label="切换深浅主题" title="切换深浅主题"><span data-icon="moon"></span></button></div>
+      </div>
+    </aside>
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left"><button id="menu-button" class="icon-button menu-button" aria-label="展开会话列表" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span></button><div class="model-switch"><label for="model-select" class="sr-only">选择本地模型</label><select id="model-select" disabled><option>正在连接模型…</option></select><span data-icon="chevron-down"></span></div><span class="local-badge"><span class="status-dot"></span>本地模型</span></div>
+        <div class="topbar-actions"><button id="export-button" class="icon-button" aria-label="导出当前会话" title="导出当前会话"><span data-icon="download"></span></button><span class="topbar-divider"></span><button id="settings-button" class="settings-button" aria-label="生成设置"><span data-icon="sliders"></span><span>生成设置</span></button></div>
+      </header>
+      <div class="conversation-area" id="conversation-area">
+        <section id="welcome" class="welcome">
+          <div class="welcome-mark"><img src="/logo.svg" width="56" height="56" alt="CS336"></div>
+          <div class="eyebrow"><span class="little-star">✦</span> 你的本地模型实验室</div>
+          <h1 id="welcome-title">让一个想法，<br class="mobile-break">继续生长。</h1>
+          <p class="welcome-description" id="welcome-description">给它一句英文开头，看看你训练的模型如何续写。</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Once upon a time, there was a little girl who"><span class="suggestion-icon peach" data-icon="sparkles"></span><strong>续写一篇童话</strong><span>Once upon a time…</span><span class="suggestion-arrow" data-icon="arrow-up-right"></span></button>
+            <button class="suggestion" data-prompt="One day, a little boy found a secret door in the"><span class="suggestion-icon sage" data-icon="compass"></span><strong>开启一段冒险</strong><span>A secret door in the…</span><span class="suggestion-arrow" data-icon="arrow-up-right"></span></button>
+            <button class="suggestion" data-prompt="The little cat wanted to make a new friend, so"><span class="suggestion-icon lavender" data-icon="leaf"></span><strong>写一个温暖故事</strong><span>The little cat wanted…</span><span class="suggestion-arrow" data-icon="arrow-up-right"></span></button>
+          </div>
+          <div class="model-note"><span data-icon="info"></span><span id="model-note-text">这是小型英文续写模型，尚未训练通用问答或中文对话能力。</span></div>
+        </section>
+        <section id="messages" class="messages" aria-label="对话内容" aria-live="polite" aria-relevant="additions" hidden></section>
+      </div>
+      <div class="composer-dock">
+        <div id="error-banner" class="error-banner" role="alert" hidden><span data-icon="info"></span><span id="error-text"></span><button id="error-close" class="icon-button" aria-label="关闭提示"><span data-icon="x"></span></button></div>
+        <form id="composer-form" class="composer">
+          <label class="sr-only" for="prompt-input">输入提示词</label><textarea id="prompt-input" placeholder="写下故事的开头…" rows="2" maxlength="8000"></textarea>
+          <div class="composer-bottom"><button type="button" id="mode-button" class="mode-button"><span data-icon="sparkles"></span><span>自由续写</span></button><div class="composer-right"><span class="keyboard-hint">Enter 发送 · Shift + Enter 换行</span><button id="send-button" class="send-button" type="submit" disabled aria-label="发送提示词"><span data-icon="arrow-up"></span></button><button id="stop-button" class="send-button stop-button" type="button" hidden aria-label="停止生成"><span class="stop-square"></span></button></div></div>
+        </form>
+        <p class="composer-caption"><span class="tiny-lock" data-icon="lock"></span>会话保存在此浏览器 <span>·</span> 生成上限不保证实际输出长度</p>
+      </div>
+    </main>
+  </div>
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-heading"><div><span class="eyebrow">MAKE IT YOURS</span><h2 id="settings-title">生成设置</h2></div><button id="settings-close" class="icon-button" aria-label="关闭生成设置"><span data-icon="x"></span></button></div>
+    <p class="dialog-intro">调节模型的创作方式，找到你喜欢的节奏。</p>
+    <div class="setting"><label for="temperature">随机性 <output id="temperature-value">0.85</output></label><input id="temperature" type="range" min="0" max="2" step="0.05" value="0.85"><div class="range-labels"><span>更稳定</span><span>更自由</span></div></div>
+    <div class="setting"><label for="top-p">采样范围 <output id="top-p-value">0.95</output></label><input id="top-p" type="range" min="0.1" max="1" step="0.05" value="0.95"><p class="setting-help">较小的范围会让措辞更集中。</p></div>
+    <div class="setting"><label for="max-tokens">生成上限 <span class="field-unit">tokens</span></label><input id="max-tokens" type="number" min="1" max="2048" step="1" value="256"><p class="setting-help">模型遇到结束标记时会提前停止。</p></div>
+    <div class="setting"><label for="seed">随机种子 <button id="random-seed" class="text-button" type="button"><span data-icon="shuffle"></span>换一个</button></label><input id="seed" type="number" min="0" max="4294967295" step="1" value="43"><p class="setting-help">相同提示词、参数和种子会复现相同结果。</p></div>
+    <label class="history-toggle"><span><strong>结合本次会话</strong><small id="history-help">将已有文本作为续写的上下文</small></span><input id="use-history" type="checkbox" checked><span class="toggle-track"></span></label>
+    <div class="model-facts"><span data-icon="computer"></span><div><strong id="model-facts-name">本地模型</strong><p id="model-facts-detail">正在读取模型配置…</p><p id="model-purpose">正在连接本机训练的模型。</p></div></div>
+    <button id="reset-settings" class="reset-settings">恢复默认设置</button>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

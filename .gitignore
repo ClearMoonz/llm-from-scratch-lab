@@ -1,0 +1,12 @@
+/.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.cache/
+.tmp/
+/assignment1-basics/runs/
+*.pt
+*.bin
+*.zip
+/training-runs/
+/fine-tuning-runs/
